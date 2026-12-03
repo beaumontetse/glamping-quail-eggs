@@ -1,0 +1,13 @@
+{
+  "name": "tech-shorts",
+  "private": true,
+  "description": "Short vertical explainer videos for cloud concepts (9:16, captions only)",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/plus-jakarta-sans": "^5.0.0",
+    "gsap": "^3.13.0"
+  }
+}

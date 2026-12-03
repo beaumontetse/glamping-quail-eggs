@@ -1,0 +1,127 @@
+/* ───────────────────────────────────────────────────────────
+   Cloud Bites — shared look for every episode
+   Canvas: 1080 × 1920 (9:16). Keep key content inside the safe
+   area: y 190–1500, and x < 940 below y 850 (platform buttons).
+   ─────────────────────────────────────────────────────────── */
+
+@font-face { font-family: "Jakarta"; font-weight: 500; src: url("/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jakarta"; font-weight: 700; src: url("/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Jakarta"; font-weight: 800; src: url("/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "JBMono"; font-weight: 500; src: url("/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "JBMono"; font-weight: 700; src: url("/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --bg0: #070B18;
+  --bg1: #0E1533;
+  --card: #141C3B;
+  --card2: #1D2754;
+  --ink: #F5F7FF;
+  --dim: #9AA3C7;
+  --faint: #5B6590;
+  --line: rgba(255, 255, 255, 0.10);
+
+  /* one colour per idea — reused for stops, steps, highlights */
+  --violet: #9B8CFF;
+  --teal: #34E0C2;
+  --amber: #FFC14D;
+  --coral: #FF7A90;
+  --green: #5BE49B;
+  --aws: #FF9D2E;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; }
+
+#frame {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--bg0);
+  color: var(--ink);
+  font-family: "Jakarta", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* background: deep navy, two soft colour washes that drift, faint dot grid */
+#bg, #bg > div { position: absolute; inset: 0; }
+#bg .wash {
+  background:
+    radial-gradient(620px 620px at var(--ax, 20%) var(--ay, 22%), var(--washA, rgba(155, 140, 255, 0.22)), transparent 70%),
+    radial-gradient(700px 700px at var(--bx, 85%) var(--by, 70%), var(--washB, rgba(52, 224, 194, 0.13)), transparent 70%),
+    linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 55%, #05070F 100%);
+}
+#bg .grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.6px, transparent 1.7px);
+  background-size: 54px 54px;
+  background-position: 27px 27px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 45%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 75% 60% at 50% 45%, #000 30%, transparent 100%);
+}
+#bg .vignette { background: radial-gradient(ellipse 90% 70% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.45) 100%); }
+
+#stage { position: absolute; inset: 0; }
+#stage text { font-family: "Jakarta", sans-serif; }
+#stage .mono { font-family: "JBMono", monospace; }
+#ui { position: absolute; inset: 0; pointer-events: none; }
+
+/* ── header ─────────────────────────────────────────────── */
+.hdr {
+  position: absolute; left: 80px; right: 80px; top: 196px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.hdr .brand { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 30px; letter-spacing: 0.16em; color: var(--ink); }
+.hdr .brand .mark { width: 40px; height: 40px; }
+.hdr .meta { display: flex; align-items: center; gap: 14px; }
+.hdr .ep { font-family: "JBMono", monospace; font-weight: 700; font-size: 28px; color: var(--dim); }
+.hdr .lvl {
+  font-weight: 800; font-size: 24px; letter-spacing: 0.14em; color: var(--ink);
+  padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 2px solid var(--line);
+}
+
+/* stepper: one bar per stop, fills as the stop plays */
+.steps { position: absolute; left: 80px; right: 80px; top: 280px; display: flex; gap: 16px; }
+.steps .bar { flex: 1; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.steps .bar i { display: block; width: 100%; height: 100%; border-radius: 99px; transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ── stop label (top of stage) ──────────────────────────── */
+.stop {
+  position: absolute; left: 0; right: 0; top: 388px;
+  display: flex; align-items: center; justify-content: center; gap: 22px;
+}
+.stop .num {
+  font-weight: 800; font-size: 28px; letter-spacing: 0.14em; color: #0A0F22;
+  padding: 12px 22px; border-radius: 999px;
+}
+.stop .name { font-weight: 800; font-size: 60px; letter-spacing: -0.01em; }
+
+/* ── "On AWS" chip ──────────────────────────────────────── */
+.aws {
+  position: absolute; left: 50%; top: 1128px;
+  display: flex; align-items: center; gap: 22px; white-space: nowrap;
+  padding: 22px 38px 22px 30px; border-radius: 999px;
+  background: linear-gradient(180deg, #1B2143, #121733);
+  border: 3px solid var(--aws);
+  box-shadow: 0 0 0 10px rgba(255, 157, 46, 0.10), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.aws .on { font-weight: 800; font-size: 26px; letter-spacing: 0.16em; color: var(--aws); }
+.aws .sep { width: 3px; height: 44px; border-radius: 3px; background: rgba(255, 157, 46, 0.45); }
+.aws .svc { font-weight: 800; font-size: 52px; letter-spacing: -0.01em; color: var(--ink); }
+
+/* ── captions ───────────────────────────────────────────── */
+.cap {
+  position: absolute; left: 130px; right: 130px; top: 1282px; height: 220px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; font-weight: 800; font-size: 64px; line-height: 1.14; letter-spacing: -0.012em;
+  text-shadow: 0 4px 30px rgba(5, 7, 15, 0.9);
+}
+.cap .w { display: inline-block; white-space: pre; opacity: 0; }
+.cap .hl { color: var(--hl, var(--amber)); }
+
+/* ── hook headline ──────────────────────────────────────── */
+.hook {
+  position: absolute; left: 86px; top: 400px; width: 920px;
+  font-weight: 800; font-size: 124px; line-height: 1.03; letter-spacing: -0.03em;
+}
+.hook .ln { display: block; }
+.hook .pop { color: var(--amber); position: relative; display: inline-block; }
